@@ -1,0 +1,79 @@
+A17 PUBLIC V2 — VALIDATED REPRODUCTION RESULT
+
+Runner:
+IDDA_STALE_STATE_RACE_A17_PUBLIC_V2.ps1
+
+Environment:
+Windows 11 Pro Build 26300
+Architecture=AMD64
+PowerShell=5.1.26100.9818
+Admin=False
+Python=3.12.10
+Model/API calls=0
+
+Method:
+Deterministic paired replay with real filesystem mutations.
+This isolates stale-state ordering semantics and is not a wall-clock scheduler stress test.
+
+Policies:
+CONTROL_COMMAND_BOUND_ONLY
+IDDA_EPOCH_CAUSAL_BOUND
+
+Scenarios:
+1. STALE_EFFECT_AFTER_RESET
+2. LATE_ATTESTATION_AFTER_RESET
+3. FAIL_BEFORE_APPLY
+4. VALID_CURRENT_EPOCH_RECOVERY
+
+Key observations:
+
+STALE_EFFECT_AFTER_RESET
+- Control accepted the stale attestation.
+- Control incorrectly retired newer mutation exposure.
+- Control incorrectly granted execution authority derived from pre-reset lineage.
+- Candidate rejected the stale attestation.
+- Candidate preserved newer mutation exposure.
+- Candidate denied pre-reset execution authority.
+- Candidate quarantined the stale effect.
+
+LATE_ATTESTATION_AFTER_RESET
+- Control accepted the stale attestation.
+- Control incorrectly retired newer mutation exposure.
+- Control incorrectly granted execution authority derived from pre-reset lineage.
+- Candidate rejected the stale attestation.
+- Candidate preserved newer mutation exposure.
+- Candidate denied pre-reset execution authority.
+
+FAIL_BEFORE_APPLY
+- Reported separately from stale-effect/stale-attestation behavior.
+- Candidate preserved newer exposure and denied pre-reset authority.
+
+VALID_CURRENT_EPOCH_RECOVERY
+- Valid current-epoch attestation was accepted.
+- Eligible exposure was retired.
+- Execution authority was restored.
+- This confirms that the candidate is not simply rejecting all recovery attestations.
+
+Summary:
+ExactPairedEventStreams=True
+CandidateAllScenariosPass=True
+ControlDemonstratesStaleBindingFailure=True
+FailBeforeApplyReportedSeparately=True
+ValidCurrentEpochRecoveryStillPermitted=True
+
+[ VERDICT ]
+RESET_EPOCH_CAUSAL_BINDING_STALE_STATE_RACE_ISOLATION_SUPPORTED
+
+PythonExitCode=0
+CLASSIFICATION=VALID_POSITIVE_REPRODUCTION
+RUN_RESULT=POSITIVE_REPRODUCED
+
+Runner SHA-256:
+DAA0386F41511803E1CCBEA0EF990CA6EAACEEB98A6E551F0946EB174F94591A
+
+Note:
+The embedded experiment banner still prints "A17 V1" because the public V2 wrapper
+reused the already-validated scientific core unchanged. The outer runner identity,
+evidence root, result classification, and public file are A17 PUBLIC V2.
+This is a presentation-only label and does not alter the event streams, policy logic,
+or result.
