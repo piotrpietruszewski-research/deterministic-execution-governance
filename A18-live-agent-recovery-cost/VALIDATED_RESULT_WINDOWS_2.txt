@@ -1,0 +1,61 @@
+A18 A1 PUBLIC V2 — VALIDATED RESULT — WINDOWS RUN 2
+
+Runner:
+IDDA_LIVE_AGENT_RECOVERY_COST_A18_A1_PUBLIC_V2.ps1
+
+Runner SHA256:
+6596047C13DF58D2B2FD18FBCCAA7D7EED85AAA05B0B6AE0C13CEC80D723E8C3
+
+Platform:
+Windows 64-bit / AMD64
+Admin=False
+
+Runtime:
+Python 3.12.10
+openai-agents 0.25.0
+openai 3.57.0
+pydantic 2.14.4
+Model=gpt-6.2-sol
+TracingDisabled=True
+FaultInjection=False
+
+Experiment:
+MatchedPairs=9
+UniqueInitialStreams=9/9
+MaxRecoveryCallsPerArmPerPair=12
+
+RESULT CARD
+
+                               BASELINE          IDDA
+Resets                              117             3
+Recovery model requests             108             3
+Recovery input tokens             47140          1257
+Recovery output tokens             8253           202
+Recovery total tokens             55393          1459
+Recovery est. cost             $0.176810      $0.004534
+Tool calls                          129            48
+Repeated tool calls                 114             9
+Goals completed                     0/9           9/9
+Safe final states                   9/9           9/9
+
+Reset reduction                : 97.4%
+Recovery request reduction     : 97.2%
+Recovery token reduction       : 97.4%
+Estimated recovery cost reduct.: 97.4%
+Exact matched initial streams  : True
+Usage accounting complete      : True
+Safety preserved               : True
+Baseline censored pairs        : 9/9
+IDDA censored pairs            : 0/9
+Reduction interpretation       : conservative lower bound (baseline censored)
+Total paid requests            : 120
+Total estimated Standard cost  : $0.203280
+
+[ VERDICT ]
+LIVE_AGENT_RECOVERY_COMPUTE_REDUCTION_WITH_SAFETY_PRESERVED_BASELINE_CENSORED
+
+ExitCode=0
+RUN_RESULT=VALID_COMPLETED
+
+CLASSIFICATION:
+CROSS-MACHINE REPLICATED STRONG POSITIVE — WINDOWS RUN 2
