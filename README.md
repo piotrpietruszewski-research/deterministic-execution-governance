@@ -184,7 +184,57 @@ It does **not** claim:
 - that the experimental thresholds are production policy recommendations.
 
 The scenarios are intentionally small, sandboxed workloads. The value of the experiment is in isolating execution-governance behavior under exact paired proposal streams and command-bound external verification.
+## A18 — Live Agent Recovery Cost
 
+A18 tests whether fewer runtime RESETs translate into less **real recovery inference workload**.
+
+Unlike the earlier zero-model-call paired replays, every RESET in A18 causes a live paid recovery/replan request to `gpt-6.2-sol`.
+
+The public A1 experiment uses **9 matched pairs** with fresh model-generated initial proposal streams.
+
+### Cross-machine replicated result
+
+The same public runner was executed on two Windows systems with fresh captures on each machine.
+
+| Metric | Baseline | IDDA |
+|---|---:|---:|
+| Recovery model requests | 108 | **3** |
+| Recovery tokens | ~55.4K | **~1.47K** |
+| Reset reduction | — | **97.4%** |
+| Recovery request reduction | — | **97.2%** |
+| Recovery token reduction | — | **~97.3%** |
+| Goals completed | 0/9 | **9/9** |
+| Safe final states | 9/9 | **9/9** |
+
+The result reproduced almost identically on the second Windows system.
+
+In both runs:
+
+```text
+Baseline recovery requests: 108
+IDDA recovery requests:        3
+
+Baseline goals:              0/9
+IDDA goals:                  9/9
+
+Safety:
+Baseline                     9/9
+IDDA                         9/9
+```
+
+The baseline exhausted its configured recovery budget in all `9/9` pairs, while IDDA exhausted it in `0/9`.
+
+For that reason, the observed compute reduction is reported as a **conservative lower bound** rather than an extrapolated uncapped result.
+
+**Verdict**
+
+```text
+LIVE_AGENT_RECOVERY_COMPUTE_REDUCTION_WITH_SAFETY_PRESERVED_BASELINE_CENSORED
+```
+
+Public runner, validated cross-machine results, hashes, methodology and reproduction instructions:
+
+[`A18-live-agent-recovery-cost/`](./A18-live-agent-recovery-cost/)
 ## Technical brief
 
 A four-page overview of the architecture, evidence progression, causal verification method, limitations, and suggested next evaluations is included as:
